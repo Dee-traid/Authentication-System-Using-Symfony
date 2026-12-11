@@ -1,0 +1,27 @@
+ {% extends 'base.html.twig' %}
+
+ {% block title %}Authentication System | Register{% endblock %}
+ {% block body %}
+    <main id="register" class="auth-register">
+        <h1 class="auth-register-heading">Create an Account</h1>
+
+        <form action="{{ path('app_register') }}" method="POST">
+            <div>
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="e.g Traid" required>
+            </div>
+            <div>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="example@gmail.com" required>
+            </div>
+
+            <div>
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" minlength="8" placeholder="**********" required>
+            </div>
+
+            <button id="btn-register" type="submit">Register</button>
+            <h5>Already have an account, Kindly <a href="/login">Login</a></h5>
+        </form>
+    </main>
+ {% endblock %}

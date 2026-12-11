@@ -1,11 +1,15 @@
 {% extends'base.html.twig' %}
-{% block title %} Welcome | Authentication System {% endblock %}
+
+{% block title %}Welcome | Authentication System{% endblock %}
 
 {% block body %}
     <main class="landing-container">
-        <h1>{{ heading|default ('Welcome') }}</h1>
-        <p class="message">Create an account to get started with your dashboard.</p>
+        <h1>Welcome back, Amigo/Amiga!</h1>
+        <p class="subtitle">New here? Kindly create an account to get started, or log in to access your dashboard.</p>
 
-        <a href="/register" class="btn-register">Register</a>
+        <div class="landing-actions">
+            <a href="/register" class="btn-primary">Register</a>
+            <a href="/login" class="btn-secondary">Login</a>
+        </div>
     </main>
 {% endblock %}
