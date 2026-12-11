@@ -1,0 +1,3 @@
+Authentication system
+* Entities: fullname, email and password
+* Features: Registeration, Login, Dashboard, logout feature, session of 15min time constraint,
