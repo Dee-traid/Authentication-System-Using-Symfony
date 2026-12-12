@@ -28,13 +28,11 @@ document.addEventListener('DOMContentLoaded', () => {
         clearErrors();
 
         const payload = {
-            _csrf_token: document.getElementById('csrf_token').value,
             name: document.getElementById('name').value.trim(),
             email: document.getElementById('email').value.trim(),
             password: document.getElementById('password').value,
         };
 
-        // Optional fast client-side check before hitting the server
         const clientErrors = {};
         if (payload.name.length < 2) {
             clientErrors.name = 'Full name must be at least 2 characters.';
