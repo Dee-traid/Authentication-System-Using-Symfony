@@ -1,6 +1,7 @@
 .gitignore
 .env
 .env.*
+.env.dev
 !.env.example
 .gitignore
 
