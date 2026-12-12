@@ -5,6 +5,8 @@
     <main id="register" class="auth-register">
         <h1 class="auth-register-heading">Create an Account</h1>
 
+        <p id="error-general" class="error-text"></p>
+
         <form action="{{ path('app_register') }}" method="POST">
             <div>
                 <label for="name">Full Name</label>
