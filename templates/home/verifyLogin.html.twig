@@ -3,13 +3,13 @@
 {% block title %}Verify Login - 2FA{% endblock %}
 
 {% block body %}
-<div>
-    <h2>Verify your Email</h2>
-    <p>Enter the 6-digit verification code sent to your email address.</p>
+<div class="auth-verify">
+    <h1>Verify your Email</h1>
+    <h4>Enter the 6-digit verification code sent to your email address.</h4>
 
     {% for label, messages in app.flashes %}
         {% for message in messages %}
-            <div role="alert" data-flash-type="{{ label }}">
+            <div class="flash-message flash-{{ label }}" role="alert" data-flash-type="{{ label }}">
                 {{ message }}
             </div>
         {% endfor %}
@@ -23,15 +23,15 @@
             <input type="text" id="code" name="token" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="123456" required autofocus>
 
             {% if error.token is defined %}
-                <p>{{ error.token }}</p>
+                <span class="error-text">{{ error.token }}</span>
             {% endif %}
         </div>
 
-        <button type="submit">Verify &amp; Log In</button>
+        <button type="submit" class="btn-verify">Verify &amp; Log In</button>
     </form>
 
-    <div>
+    <h5>
         <a href="{{ path('app_login') }}">Back to Login</a>
-    </div>
+    </h5>
 </div>
 {% endblock %}
