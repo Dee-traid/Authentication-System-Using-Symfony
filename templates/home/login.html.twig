@@ -7,16 +7,23 @@
         <h4>Please login</h4>
 
         <p id="error-general" class="error-text"></p>
-
+        {% for msg in app.flashes('success') %}
+            <p class="success">{{ msg }}</p>
+        {% endfor %}
+        
         <form action="{{ path('app_login') }}" method="POST">
+            <input type="hidden" name="_token" value="{{ csrf_token('login') }}">
+             {% if error.csrf is defined %}<p class="error">{{ error.csrf }}</p>{% endif %}
             <div>
                 <label for="login-email">Email</label>
                 <input type="email" id="login-email" name="email" placeholder="example@gmail.com" required>
+                 {% if error.email is defined %}<p class="error">{{ error.email }}</p>{% endif %}
             </div>
 
             <div>
                 <label for="password">Password</label>
                 <input type="password" id="password" name="password" minlength="8" placeholder="*********" required>
+                 {% if error.password is defined %}<p class="error">{{ error.password }}</p>{% endif %}
             </div>
 
             <button type="submit" class="btn-login">Login</button>

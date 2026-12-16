@@ -1,0 +1,43 @@
+{% extends "base.html.twig" %}
+{% block title %}Authentication System | Dashboard{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ ('/css/dashboard.css') }}">
+{% endblock %}
+
+{% block body %}
+    <main class="dash">
+        <header class="dash-header">
+            <h1>Dashboard</h1>
+
+            <form method="post" action="{{ path('app_logout') }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('logout') }}">
+                <button type="submit" class="btn-logout">Logout</button>
+            </form>
+        </header>
+
+        {% for msg in app.flashes('success') %}
+            <p class="success">{{ msg }}</p>
+        {% endfor %}
+
+        <section class="panel">
+            <h2>Welcome, {{ user.name }} !!!</h2>
+            <p>You are have successfully logged in to your account.</p>
+        </section>
+
+        <section class="cards">
+            <div class="card">
+                <h3>Name</h3>
+                <p>{{ user.name }}</p>
+            </div>
+            <div class="card">
+                <h3>Email</h3>
+                <p>{{ user.email }}</p>
+            </div>
+            <div class="card">
+                <h3>Status</h3>
+                <p><span class="badge">Active</span></p>
+            </div>
+        </section>
+    </main>
+{% endblock %}
