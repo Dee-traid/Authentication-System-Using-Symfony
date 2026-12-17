@@ -34,6 +34,12 @@ class AuthController extends AbstractController{
         $name = trim((string) $request->request->get('name', ''));
         $email = strtolower(trim((string) $request->request->get('email', '')));
         $password = (string) $request->request->get('password', '');
+        $token = $request->request->get('_token');
+
+        if (!is_string($token) || !$this->isCsrfTokenValid('register', $token)) {
+            $this->addFlash('error', 'Unable to complete, Please try again');
+            return $this->redirectToRoute('app_register');
+        }
 
         if($name === ''){
             $errors['name'] = "Field must not be empty.";
@@ -43,16 +49,20 @@ class AuthController extends AbstractController{
         
         if($email === ''){
             $errors['email'] = 'Field must not be empty.';
+
         }elseif(!filter_var($email, FILTER_VALIDATE_EMAIL)){
             $errors['email'] = 'Please enter a valid email address.';
+
         }elseif($userRepository->emailExists($email)){
             $errors['email'] = 'This email is already registered.'; 
         }
 
         if($password === ''){
             $errors['password'] = 'Field must not be empty';
+
         }elseif(!preg_match('/[A-Za-z]/', $password) || !preg_match('/[0-9]/', $password)){
             $errors['password'] = 'Password must include a letter and a number';
+
         }elseif(strlen($password) < 8){
             $errors['password'] = 'Password must be atleast 8 characters';
         }

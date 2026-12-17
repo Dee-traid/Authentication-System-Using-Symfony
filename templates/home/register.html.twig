@@ -6,6 +6,9 @@
         <h1 class="auth-register-heading">Create an Account</h1>
 
         <form id="register-form" action="{{ path('app_register') }}" method="POST" novalidate>
+            <input type="hidden" name="_token" value="{{ csrf_token('register') }}">
+             {% if errors.csrf is defined %}<p class="error">{{ errors.csrf }}</p>{% endif %}
+
             <div>
                 <label for="name">Full Name</label>
                 <input type="text" id="name" name="name" placeholder="e.g Traid" required>
