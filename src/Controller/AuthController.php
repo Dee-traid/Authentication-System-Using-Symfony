@@ -43,10 +43,10 @@ class AuthController extends AbstractController{
         
         if($email === ''){
             $errors['email'] = 'Field must not be empty.';
-        }elseif($userRepository->emailExists($email)){
-            $errors['email'] = 'This email is already registered.';
         }elseif(!filter_var($email, FILTER_VALIDATE_EMAIL)){
             $errors['email'] = 'Please enter a valid email address.';
+        }elseif($userRepository->emailExists($email)){
+            $errors['email'] = 'This email is already registered.'; 
         }
 
         if($password === ''){
@@ -60,7 +60,7 @@ class AuthController extends AbstractController{
         if(!empty($errors)){
             return $this->render('home/register.html.twig', [
                 'errors' => $errors,
-                'data' => ['name' => $name, 'email' => $email]
+                'data' => ['name' => $name, 'email' => $email, 'password' => $password]
             ], new Response(status: Response::HTTP_UNPROCESSABLE_ENTITY));
         }
 
@@ -85,6 +85,7 @@ class AuthController extends AbstractController{
 
     #[Route ('/login', name: 'app_login', methods: ['GET', 'POST'])]
     public function login(Request $request, UserRepository $userRepository,SessionInterface $session, LoggerInterface $logger, mailerInterface $mailer): Response{
+        
         if($request->isMethod('GET')){
             return $this->render('home/login.html.twig', [
                 'error' => [],
