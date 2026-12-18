@@ -28,18 +28,18 @@ class AuthController extends AbstractController{
                 'data' => []
             ]);
         }
-        
+
+        $token = $request->request->get('_token');
+        if (!is_string($token) || !$this->isCsrfTokenValid('register', $token)) {
+            $this->addFlash('error', 'Unable to complete, Please try again');
+            return $this->redirectToRoute('app_register');
+        }
+
         $id = uniqid();
         $timeStamp = new \DateTimeImmutable();
         $name = trim((string) $request->request->get('name', ''));
         $email = strtolower(trim((string) $request->request->get('email', '')));
         $password = (string) $request->request->get('password', '');
-        $token = $request->request->get('_token');
-
-        if (!is_string($token) || !$this->isCsrfTokenValid('register', $token)) {
-            $this->addFlash('error', 'Unable to complete, Please try again');
-            return $this->redirectToRoute('app_register');
-        }
 
         if($name === ''){
             $errors['name'] = "Field must not be empty.";
@@ -103,16 +103,16 @@ class AuthController extends AbstractController{
             ]);
         }
 
-        $error = [];
-
-        $email = strtolower(trim((string) $request->request->get('email', '')));
-        $password = (string) $request->request->get('password', '');
         $token = $request->request->get('_token');
-
         if (!is_string($token) || !$this->isCsrfTokenValid('login', $token)) {
             $this->addFlash('error', 'Session expired, Please login');
             return $this->redirectToRoute('app_login');
         }
+
+        $error = [];
+
+        $email = strtolower(trim((string) $request->request->get('email', '')));
+        $password = (string) $request->request->get('password', '');
 
         if(!filter_var($email, FILTER_VALIDATE_EMAIL)){
             $error['email'] = "Please enter a valid email address";
